@@ -36577,6 +36577,12 @@ const utils_1 = __nccwpck_require__(9277);
  */
 async function run() {
     try {
+        // the doc-updater automation opens documentation PRs with a fixed body of its own, not this template
+        const head = github.context.payload.pull_request?.head?.ref || '';
+        if (head.startsWith('doc/updater-')) {
+            core.info(`Documentation PR from the doc-updater (${head}), the template check is skipped.`);
+            return;
+        }
         // read the pr body for tasks
         const prBody = github.context.payload.pull_request?.body;
         if (!prBody) {
